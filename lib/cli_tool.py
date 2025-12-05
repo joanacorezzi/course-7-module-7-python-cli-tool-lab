@@ -1,48 +1,43 @@
-# cli_tool.py
+# TODO: Define the Task class
+# Each task should store a title and a completed status (default False)
+# Add a complete() method that marks the task as completed and prints confirmation
 
-import argparse
-from models import Task, User
+class Task:
+    def __init__(self, title):
+        # Store the title of the task
+        self.title = title
+        # Set completed to False
+        self.completed = False
 
-# Global dictionary to store users and their tasks
-users = {}
+    def complete(self):
+        # Mark the task as complete
+        self.completed = True
+        # Print a confirmation message
+        print(f"✅ Task '{self.title}' completed.")
 
-# TODO: Implement function to add a task for a user
-def add_task(args):
-    # - Check if the user exists, if not, create one
-    # - Create a new Task with the given title
-    # - Add the task to the user's task list
-    pass
 
-# TODO: Implement function to mark a task as complete
-def complete_task(args):
-    # - Look up the user by name
-    # - Look up the task by title
-    # - Mark the task as complete
-    # - Print appropriate error messages if not found
-    pass
+# TODO: Define the User class
+# Each user has a name and a list of tasks
+# Add methods to add tasks and search tasks by title
 
-# CLI entry point
-def main():
-    parser = argparse.ArgumentParser(description="Task Manager CLI")
-    subparsers = parser.add_subparsers()
+class User:
+    def __init__(self, name):
+        # Store the user's name
+        self.name = name
+        # Initialize an empty list of tasks
+        self.tasks = []
 
-    # Subparser for adding tasks
-    add_parser = subparsers.add_parser("add-task", help="Add a task for a user")
-    add_parser.add_argument("user")
-    add_parser.add_argument("title")
-    add_parser.set_defaults(func=add_task)
+    def add_task(self, task):
+        # Add the task to the user's task list
+        self.tasks.append(task)
+        # Print a message confirming the task was added
+        print(f"📌 Task '{task.title}' added to {self.name}.")
 
-    # Subparser for completing tasks
-    complete_parser = subparsers.add_parser("complete-task", help="Complete a user's task")
-    complete_parser.add_argument("user")
-    complete_parser.add_argument("title")
-    complete_parser.set_defaults(func=complete_task)
-
-    args = parser.parse_args()
-    if hasattr(args, "func"):
-        args.func(args)
-    else:
-        parser.print_help()
-
-if __name__ == "__main__":
-    main()
+    def get_task_by_title(self, title):
+        # Search for a task by its title in the user's task list
+        for task in self.tasks:
+            # If the title matches, return this task
+            if task.title == title:
+                return task
+        # Return None if no matching task is found
+        return None
